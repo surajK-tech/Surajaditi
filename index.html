@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi 💖 Valentine Surprise</title>
+
+<!-- Better readable romantic font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Heading */
+h1 {
+  color: #ff4d6d;
+  font-size: 1.8em;
+  margin-bottom: 25px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+/* Buttons */
+button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  margin-right: 10px;
+}
+
+#yesBtn:hover {
+  box-shadow: 0 0 20px #ff4d6d;
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: #eee;
+  color: #444;
+  position: absolute;
+}
+
+/* GIF */
+.gif-container {
+  display: none;
+  margin-top: 25px;
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Aditi, will you be my precious valentine? 💖</h1>
+
+  <button id="yesBtn">YES 💕</button>
+  <button id="noBtn">NO 🙈</button>
+
+  <div class="gif-container" id="gif">
+    <!-- NEW LOVE & HAPPINESS GIF -->
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="280" alt="Love GIF">
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const gif = document.getElementById("gif");
+const body = document.body;
+
+/* NO button RUNS AWAY */
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* YES button */
+yesBtn.addEventListener("click", () => {
+  gif.style.display = "block";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+  startHearts();
+});
+
+/* Floating hearts */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
